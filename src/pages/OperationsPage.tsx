@@ -255,7 +255,8 @@ function LayerForm({
     const n = name.trim()
     const order = Number(sortOrder)
     if (n.length < 1 || n.length > NAME_MAX) return setError(`이름은 1~${NAME_MAX}자여야 합니다.`)
-    if (!Number.isInteger(order) || order < 0) return setError('순서는 0 이상 정수여야 합니다.')
+    // 음수(-1, -2 …)는 비공개 레이어 (게임에 보이지 않음). 서버 검사와 같은 범위
+    if (!Number.isInteger(order) || order < -999) return setError('순서는 -999 이상 정수여야 합니다. (음수 = 비공개)')
     if (layer && order !== layer.sortOrder && !window.confirm('레이어 순서를 바꾸면 해금 순서도 바뀝니다. 바꿀까요?')) return
     const req = { name: n, description: description.trim() || null, sortOrder: order }
     setBusy(true)
